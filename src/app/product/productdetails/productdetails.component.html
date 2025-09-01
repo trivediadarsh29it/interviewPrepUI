@@ -1,0 +1,23 @@
+<p>productdetails works!</p>
+
+<table>
+     <tr>
+        <td>Product ID</td>
+         <td>Product Name</td>
+          <td>Product price</td>
+           <td>Add Review</td>
+     </tr>
+     <tr *ngFor="let product of products">
+        <td>{{product.productId}}</td>
+         <td>{{product.productName}}</td>
+          <td>{{product.price| currency:'Rs'}}</td>
+           <td><Button (click)="onAddReview(product)">Add Review</Button></td>
+           <td><Button (click)="onDelete(product)">Delete Review</Button></td>
+        
+        </tr>
+           
+</table>
+<p style="color: green;" *ngIf="reviewAdded">Review Added Successfully</p>
+<div *ngIf="reviewRequested" style="margin: 4rem;">
+    <app-review-add (reviewAdded)="onReviewAdded()" [productId]="productId"></app-review-add>
+</div>

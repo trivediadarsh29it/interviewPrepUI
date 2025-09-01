@@ -1,0 +1,52 @@
+<p>Add Review</p>
+
+<div class="card p-4 shadow">
+  <h2>Add Review</h2>
+
+  <form [formGroup]="reviewForm" (ngSubmit)="onSubmit()">
+    <!-- Comment -->
+    <div class="mb-3" row="1">
+      <label for="comment">Comment</label>
+      <textarea id="comment" formControlName="comment" class="form-control"></textarea>
+      <div *ngIf="reviewForm.get('comment')?.invalid && reviewForm.get('comment')?.touched" class="text-danger">
+        <p style="color: red;">Comment is required (min 5 chars).</p>
+      </div>
+    </div>
+
+    <!-- Rating (Dropdown) -->
+    <div class="mb-3" style="padding: 1rem;" row="2">
+      <label for="rating">Rating</label>
+      <select id="rating" class="form-control" formControlName="rating">
+         <option value="" disabled>Select rating</option>
+        <option *ngFor="let r of [1,2,3,4,5]" [ngValue]="r">{{ r }}</option>
+      </select>
+      <div *ngIf="reviewForm.get('rating')?.invalid && reviewForm.get('rating')?.touched" class="text-danger">
+         Please select a rating between 1 and  5
+      </div>
+    </div>
+
+    <!-- Product -->
+    <div class="mb-3" row="3" style="padding: 1rem;">
+      <label for="productId">Product ID</label>
+      <input type="number" id="productId" class="form-control" formControlName="productId" />
+      <div *ngIf="reviewForm.get('productId')?.invalid && reviewForm.get('productId')?.touched" class="text-danger">
+         Please select a productId 
+      </div>
+    </div>
+
+    <!-- User -->
+    <div class="mb-3" row="4" style="padding: 1rem;" >
+      <label for="userId">User ID</label>
+      <input type="number" id="userId" class="form-control" formControlName="userId" />
+      <div *ngIf="reviewForm.get('userId')?.invalid && reviewForm.get('userId')?.touched" class="text-danger">
+         Please select a userId 
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="btn btn-primary" [disabled]="reviewForm.invalid">
+      Submit Review
+    </button>
+  </form>
+</div>
+

@@ -1,0 +1,28 @@
+
+<div *ngIf="isformvalid">
+    <h2> Category Details</h2>
+    <h1 routerLink="/categoryadd">Add Category</h1>
+<table class="table">
+    <thead>
+      <tr>
+        <th scope="col">CategoryId</th>
+        <th scope="col">CategoryName</th>
+        <th scope="col">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let category of categories">
+        <td>{{category.categoryId}}</td>
+        <td>{{category.categoryName}}</td>
+        <td>{{category.description}}</td>
+      </tr>
+     
+    </tbody>
+  </table>
+  <p style="color: green;">✅ User took {{ timeTaken }} seconds to add category.</p>
+</div>
+
+
+  
+    <button style="margin: 50px;" (click)="stopTimer()">Stop Timer (from Child)</button>
+  

@@ -1,0 +1,31 @@
+<p [style.color]="isSubmitted ? 'green' : 'black'">category-add works!</p>
+<p>⏳ Time taken: {{ elapsedSeconds }}s</p>
+<form [formGroup]="categoryFormGroup" (ngSubmit)="onSubmit()">
+
+    <div>
+       <label> Category Id </label>
+       <input formControlName="categoryId">
+       <div *ngIf="categoryFormGroup.get('categoryId')?.invalid && categoryFormGroup.get('categoryId')?.touched"
+        style="color: red;" >Please Enter Category Id</div>
+    </div>
+   
+    <div>
+       <label> Category Name </label>
+       <input formControlName="categoryName">
+       <div *ngIf="categoryFormGroup.get('categoryName')?.invalid && categoryFormGroup.get('categoryName')?.touched"
+       style="color: red;">
+        Please Enter Category Name
+       </div>
+    </div>
+   
+    <div>
+       <label> description </label>
+       <input formControlName="description">
+    </div>
+    <button type="submit" [disabled]="categoryFormGroup.invalid">Add Category</button>
+   </form>
+
+   <!-- Show detail only after submit -->
+   <app-category-details *ngIf="categoryFormGroup" [timeTaken]="elapsedSeconds" [isformvalid]="isSubmitted"  (stopTimerEvent)="onChildStopTimer()">
+
+   </app-category-details>

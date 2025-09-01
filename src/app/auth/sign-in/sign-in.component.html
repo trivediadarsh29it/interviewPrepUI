@@ -1,0 +1,28 @@
+<p>Please Sign In!</p>
+
+
+<form [formGroup]="signInForm" (ngSubmit)="onSignIn()" action="">
+
+
+    <div row="1">
+        <div class="col-md-3"></div>
+
+        <div style="padding: 0.5rem;">
+            <label for="">User Email</label>
+            <input type="email" formControlName="email">
+            <p style="color: red;" *ngIf="signInForm.get('email')?.invalid">email can not be empty</p>
+        </div>
+        <div style="padding: 0.5rem;">
+            <label for="">User Password</label>
+            <input type="password" formControlName="password">
+            <p style="color: red;" *ngIf="signInForm.get('password')?.invalid&&signInForm.get('password')?.touched">password can not be empty</p>
+        </div>
+
+        <div class="col-md-3"></div>
+    </div>
+    <button type="submit">Sign In</button>
+    
+
+
+
+</form>

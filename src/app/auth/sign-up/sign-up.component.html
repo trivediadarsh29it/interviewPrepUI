@@ -1,0 +1,57 @@
+<p>sign-up works!</p>
+
+<form [formGroup]="signUpForm" (ngSubmit)="onSignUp()">
+
+    <div style="padding: .5rem;">
+        <label>firstname</label>
+        <input formControlName="firstname">
+        <div *ngIf="signUpForm.get('firstname')?.invalid">can not be empty</div>
+
+    </div>
+        <div style="padding: .5rem;">
+        <label>lastname </label>
+        <input formControlName="lastname">
+        <div *ngIf="signUpForm.get('lastname')?.invalid">can not be empty</div>
+        
+    </div>
+        <div style="padding: .5rem;">
+        <label> email</label>
+        <input formControlName="email">
+        <div *ngIf="signUpForm.get('email')?.invalid">can not be empty</div>
+        
+    </div>
+        <div style="padding: .5rem;">
+        <label>password</label>
+        <input formControlName="password">
+        <div *ngIf="signUpForm.get('password')?.invalid">can not be empty</div>
+        
+    </div>
+    <div style="padding: .5rem;">
+        <label>role</label>
+        <input formControlName="role">
+        <div *ngIf="signUpForm.get('role')?.invalid">can not be empty</div>
+        
+    </div>
+        <div style="padding: .5rem;">
+        <label>address</label>
+        <input formControlName="address">
+        <div *ngIf="signUpForm.get('address')?.invalid">can not be empty</div>
+        
+    </div>
+        <div style="padding: .5rem;">
+        <label>status</label>
+        <input formControlName="status">
+        <div *ngIf="signUpForm.get('status')?.invalid">can not be empty</div>
+        
+    </div>
+
+       <div style="padding: .5rem;">
+      <button type="submit">Sign Up</button>
+        
+    </div>
+    
+
+
+
+
+</form>
